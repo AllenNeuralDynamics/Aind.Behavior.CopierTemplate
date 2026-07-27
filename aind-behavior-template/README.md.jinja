@@ -44,7 +44,7 @@ Examples on how to generate these files can be found in the `./examples` directo
 The workflow can thus be executed using the [Bonsai CLI](https://bonsai-rx.org/docs/articles/cli.html):
 
 ```powershell
-"./bonsai/bonsai.exe" "./src/main.bonsai" -p SessionPath=<path-to-session.json> -p RigPath=<path-to-rig.json> -p TaskLogicPath=<path-to-task_logic.json>
+"./.bonsai/Bonsai.exe" "./src/main.bonsai" -p SessionPath=<path-to-session.json> -p RigPath=<path-to-rig.json> -p TaskLogicPath=<path-to-task_logic.json>
 ```
 
 However, for a better experiment management user experience, it is recommended to use the provided experiment launcher below.
@@ -67,16 +67,16 @@ You may need to install optional dependencies depending on the sub-commands you 
 
 ## Experiment launcher (CLABE)
 
-To manage experiments and input files, this repository contains a launcher script that can be used to run the task. This script is located at `./src/{{ python_folder_name }}/launcher.py`. It can be run from the command line as follows:
+To manage experiments and input files, this repository contains a launcher script that can be used to run the task, built on [clabe](https://github.com/AllenNeuralDynamics/clabe). This script is located at `./scripts/aind_launcher.py`. It can be run from the command line as follows:
 
 ```powershell
-uv run {{ project_name }} clabe
+uv run python ./scripts/aind_launcher.py
 ```
 
 Additional arguments can be passed to the script as needed:
 
 ```powershell
-uv run {{ project_name }} clabe -h
+uv run python ./scripts/aind_launcher.py -h
 ```
 
 or via a `./local/clabe.yml` file. (An example can be found in `./examples/clabe.yml`)
@@ -87,14 +87,6 @@ Once an experiment is collected, the primary data quality-control script can be 
 
 ```powershell
 uv run {{ project_name }} data-qc <path-to-data-dir>
-```
-
-## Mapping to aind-data-schema
-
-Once an experiment is collected, data can be mapped to aind-data-schema using the `data-mapper` sub-command:
-
-```powershell
-uv run {{ project_name }} data-mapper --data-path <path-to-data-dir>
 ```
 
 ## Regenerating schemas

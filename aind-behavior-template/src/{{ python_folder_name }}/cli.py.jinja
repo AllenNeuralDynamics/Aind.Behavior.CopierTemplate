@@ -4,9 +4,7 @@ from pydantic import Field, RootModel
 from pydantic_settings import BaseSettings, CliApp, CliSubCommand
 
 from {{ python_folder_name }} import __semver__, regenerate
-from {{ python_folder_name }}.data_mappers import DataMapperCli
 from {{ python_folder_name }}.data_qc import DataQcCli
-from {{ python_folder_name }}.launcher import ClabeCli
 
 
 class VersionCli(RootModel):
@@ -24,16 +22,12 @@ class DslRegenerateCli(RootModel):
 
 
 class {{ dotnet_name }}(BaseSettings, cli_prog_name="{{ project_name }}", cli_kebab_case=True):
-    data_mapper: CliSubCommand[DataMapperCli] = Field(description="Generate metadata for aind-data-schema.")
     data_qc: CliSubCommand[DataQcCli] = Field(description="Run data quality checks.")
     version: CliSubCommand[VersionCli] = Field(
         description="Print the version of the {{ project_name }} package.",
     )
     regenerate: CliSubCommand[DslRegenerateCli] = Field(
         description="Regenerate the {{ project_name }} dsl dependencies.",
-    )
-    clabe: CliSubCommand[ClabeCli] = Field(
-        description="Run the Clabe CLI.",
     )
 
     def cli_cmd(self):
