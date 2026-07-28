@@ -1,8 +1,8 @@
 import logging
 from typing import Literal
 
-import aind_behavior_services.task_logic.distributions as distributions
-from aind_behavior_services.task_logic import AindBehaviorTaskLogicModel, TaskParameters
+import aind_behavior_services.task.distributions as distributions
+from aind_behavior_services.task import Task, TaskParameters
 from pydantic import Field
 
 from {{ python_folder_name }} import (
@@ -20,7 +20,7 @@ class {{ python_class_prefix }}TaskParameters(TaskParameters):
     """
     ...
 
-class {{ python_class_prefix }}TaskLogic(AindBehaviorTaskLogicModel):
+class {{ python_class_prefix }}TaskLogic(Task):
     """
     Main task logic model for the {{ project_name }} task.
     """
